@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5C0AA8E9-E283-45AD-BAEA-B33932070D79}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ConfigClientCPP</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="..\..\3rdParty\XSD-3.3\etc\vc-10.0\xsd-cxx-tree.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>EMS$(ProjectName)</TargetName>
+    <ExecutablePath>..\..\3rdparty\XSD-3.3\bin;$(ExecutablePath)</ExecutablePath>
+    <CustomBuildAfterTargets>
+    </CustomBuildAfterTargets>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>EMS$(ProjectName)</TargetName>
+    <ExecutablePath>..\..\3rdparty\XSD-3.3\bin;$(ExecutablePath)</ExecutablePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;CONFIGCLIENTCPP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\common\include;..\..\3rdparty\apache\xerces\c\libx86\include;..\..\3rdparty\XSD-3.3\include;..\..\vcpkg\installed\x86-windows\include;..\..\3rdparty\apache\activemq\activemq-cpp-library-3.4.0\src\main;..\..\3rdparty\apache\apr\1.4.6\apr\include</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\vcpkg\installed\x86-windows\debug\lib;..\..\3rdparty\apache\xerces\c\libx86\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>xerces-c_3D.lib;PocoFoundationd.lib;PocoNetd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <CustomBuildStep>
+      <Command>
+      </Command>
+      <Outputs>
+      </Outputs>
+    </CustomBuildStep>
+    <PostBuildEvent>
+      <Command>copy $(OutDir)emsconfigclientcpp.lib $(hon_dir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;CONFIGCLIENTCPP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\common\include;..\..\3rdparty\apache\xerces\c\libx86\include;..\..\3rdparty\XSD-3.3\include;..\..\vcpkg\installed\x86-windows\include;..\..\3rdparty\apache\activemq\activemq-cpp-library-3.4.0\src\main;..\..\3rdparty\apache\apr\1.4.6\apr\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\..\vcpkg\installed\x86-windows\lib;..\..\3rdparty\apache\xerces\c\libx86\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>xerces-c_3.lib;PocoFoundation.lib;PocoNet.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy $(OutDir)emsconfigclientcpp.lib $(hon_dir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Common\AOBJBASE.CPP" />
+    <ClCompile Include="..\..\Common\ccbootstrap.cpp" />
+    <ClCompile Include="..\..\Common\convutility.cpp" />
+    <ClCompile Include="..\..\Common\EMSCONFG.CPP" />
+    <ClCompile Include="..\..\Common\EMSEXCPT.CPP" />
+    <ClCompile Include="..\..\Common\EMSRGKEY.CPP" />
+    <ClCompile Include="..\..\Common\EMSTIME.CPP" />
+    <ClCompile Include="..\..\Common\LogMsgParam.cpp" />
+    <ClCompile Include="..\..\Common\RegistrySettings.cpp" />
+    <ClCompile Include="alarmswarningsclient.cpp" />
+    <ClCompile Include="AlarmsWarningsMapper.cpp" />
+    <ClCompile Include="antennaclient.cpp" />
+    <ClCompile Include="AntennaConfig.cpp" />
+    <ClCompile Include="AntInfoMapper.cpp" />
+    <ClCompile Include="BcnInfoMapper.cpp" />
+    <ClCompile Include="beaconclient.cpp" />
+    <ClCompile Include="BeaconConfig.cpp" />
+    <ClCompile Include="ClocksConfig.cpp" />
+    <ClCompile Include="configClientDll.cpp" />
+    <ClCompile Include="CountryCodeClient.cpp" />
+    <ClCompile Include="CountryCodeConfig.cpp" />
+    <ClCompile Include="CountryCodeMapper.cpp" />
+    <ClCompile Include="DataManagerConfig.cpp" />
+    <ClCompile Include="DMInfoMapper.cpp" />
+    <ClCompile Include="FolderConfigCL.cpp" />
+    <ClCompile Include="FPConfigCL.cpp" />
+    <ClCompile Include="FPInfoMapper.cpp" />
+    <ClCompile Include="FPorbConfigCL.cpp" />
+    <ClCompile Include="KeyValueConfig.cpp" />
+    <ClCompile Include="LPConfigCL.cpp" />
+    <ClCompile Include="LPInfoMapper.cpp" />
+    <ClCompile Include="LutConfigCL.cpp" />
+    <ClCompile Include="LUTInfoMapper.cpp" />
+    <ClCompile Include="meoconfigclient.cpp" />
+    <ClCompile Include="MEOLutConfig.cpp" />
+    <ClCompile Include="meoModel.cpp" />
+    <ClCompile Include="meosysclient.cpp" />
+    <ClCompile Include="pipemqadaptorconfig.cpp" />
+    <ClCompile Include="pipemqbridgeconfigmapper.cpp" />
+    <ClCompile Include="pipemqmappingclient.cpp" />
+    <ClCompile Include="satclient.cpp" />
+    <ClCompile Include="SatConfig.cpp" />
+    <ClCompile Include="SatInfoMapper.cpp" />
+    <ClCompile Include="SPConfigCL.cpp" />
+    <ClCompile Include="SPInfoMapper.cpp" />
+    <ClCompile Include="UserConfigCL.cpp" />
+    <ClCompile Include="WebServiceConfigCL.cpp" />
+    <ClCompile Include="WinServiceConfig.cpp" />
+    <ClCompile Include="WinServicesMapper.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="configClientURL.h" />
+    <ClInclude Include="direction.h" />
+    <ClInclude Include="meoModel.h">
+      <DependentUpon>meoModel.xsd</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="msgtype.h" />
+    <ClInclude Include="pipemqbridgeconfigmapper.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\Common\configclientmsgs.mc">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">mc %(Identity)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).h</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">mc %(Identity)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).h</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ConfigClientCPP.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\..\3rdParty\XSD-3.3\etc\vc-10.0\xsd-cxx-tree.targets" />
+  </ImportGroup>
+</Project>

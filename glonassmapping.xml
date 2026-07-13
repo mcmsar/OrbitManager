@@ -1,0 +1,28 @@
+<GlonassMapping>
+  <sat slot="26" channel="-5"  noradid="37372" satid="501"/>
+  <sat slot="23" channel="0"  noradid="28915" satid="514"/>
+  <sat slot="15" channel="0"  noradid="29670" satid="516"/>
+	<sat slot="10" channel="-7" noradid="29671" satid="517"/>
+	<sat slot="14" channel="-7" noradid="29672" satid="515"/>
+	<sat slot="19" channel="3"  noradid="32275" satid="520"/>
+	<sat slot="20" channel="2"  noradid="32276" satid="519"/>
+	<sat slot="17" channel="4"  noradid="32277" satid="518"/>
+	<sat slot="13" channel="-2" noradid="32393" satid="521"/>
+	<sat slot="3"  channel="-5" noradid="32394" satid="522"/>
+	<sat slot="11" channel="0"  noradid="32395" satid="523"/>
+	<sat slot="18" channel="-3" noradid="33378" satid="524"/>
+	<sat slot="21" channel="4"  noradid="33379" satid="525"/>
+	<sat slot="22" channel="0"  noradid="33380" satid="526"/>
+	<sat slot="4"  channel="6"  noradid="33466" satid="527"/>
+	<sat slot="8"  channel="6"  noradid="33467" satid="529"/>
+	<sat slot="2"  channel="-4" noradid="33468" satid="528"/>
+	<sat slot="1"  channel="1"  noradid="36111" satid="530"/>
+	<sat slot="6"  channel="-4" noradid="36112" satid="533"/>
+	<sat slot="5"  channel="1"  noradid="36113" satid="534"/>
+	<sat slot="22" channel="-3" noradid="36400" satid="531"/>
+	<sat slot="24" channel="2"  noradid="36401" satid="535"/>
+	<sat slot="23" channel="3"  noradid="36402" satid="532"/>
+	<sat slot="16" channel="-1" noradid="37137" satid="538"/>
+	<sat slot="9"  channel="-2" noradid="37138" satid="536"/>
+	<sat slot="12" channel="-1" noradid="37139" satid="537"/>
+</GlonassMapping>

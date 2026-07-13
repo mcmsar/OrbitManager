@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7CB4A102-640A-4D64-AF8F-2519BDC4487C}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>MeolutInternalModelCPP</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="..\..\3rdParty\XSD-3.3\etc\vc-10.0\xsd-cxx-tree.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>HGT$(ProjectName)</TargetName>
+    <ExecutablePath>..\..\3rdparty\XSD-3.3\bin;$(ExecutablePath)</ExecutablePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>HGT$(ProjectName)</TargetName>
+    <ExecutablePath>..\..\3rdparty\XSD-3.3\bin;$(ExecutablePath)</ExecutablePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;MEOLUTINTERNALMODELCPP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\xerces-install\x86\include;..\..\3rdParty\XSD-3.3\include;..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema;..\..\Common\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\xerces-install\x86\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>xerces-c_3D.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy $(OutDir)HGTMeolutInternalModelCPP.lib $(hon_dir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;MEOLUTINTERNALMODELCPP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\xerces-install\x86\include;..\..\3rdparty\XSD-3.3\include;..\..\Common\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>C:\xerces-install\x86\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>xerces-c_3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy $(OutDir)HGTMeolutInternalModelCPP.lib $(hon_dir)
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\Common\internalModelmsgs.mc">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">mc %(Identity)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).h</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">mc %(Identity)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).h</Outputs>
+    </CustomBuild>
+    <None Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MeolutInternalModelCPP.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Common\convutility.cpp" />
+    <ClCompile Include="..\..\Common\EMSCLOCK.CPP" />
+    <ClCompile Include="..\..\Common\EMSEXCPT.CPP" />
+    <ClCompile Include="..\..\Common\EMSTIME.CPP" />
+    <ClCompile Include="..\..\Common\lineterminator.cpp" />
+    <ClCompile Include="..\..\Common\LogMsgParam.cpp" />
+    <ClCompile Include="..\..\Common\SITFIELD.CPP" />
+    <ClCompile Include="..\..\Common\UniqueTimeProvider.cpp" />
+    <ClCompile Include="antennaStatus.cpp" />
+    <ClCompile Include="baseRecord.cpp" />
+    <ClCompile Include="beaconDetection.cpp" />
+    <ClCompile Include="Calib406CL.cpp" />
+    <ClCompile Include="Calib406Mapper.cpp" />
+    <ClCompile Include="common.cpp" />
+    <ClCompile Include="digitalReceiver.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="environmentMeasurement.cpp" />
+    <ClCompile Include="EphemerisCL.cpp" />
+    <ClCompile Include="EphemerisMapper.cpp" />
+    <ClCompile Include="freqCal.cpp" />
+    <ClCompile Include="interferer.cpp" />
+    <ClCompile Include="locateOutput.cpp" />
+    <ClCompile Include="locationProcessor.cpp" />
+    <ClCompile Include="logData.cpp" />
+    <ClCompile Include="MeolutInternalModelCPP.cpp" />
+    <ClCompile Include="MeolutInternalModelParser.cpp" />
+    <ClCompile Include="orbit.cpp" />
+    <ClCompile Include="orbitExtMsg.cpp" />
+    <ClCompile Include="GAL_Ephem.cpp" />
+    <ClCompile Include="rawLocation.cpp" />
+    <ClCompile Include="SAR_TOA_FOA_File_01.01.cpp" />
+    <ClCompile Include="satelliteOutage.cpp" />
+    <ClCompile Include="satelliteTrackCriteria.cpp" />
+    <ClCompile Include="satTrack.cpp" />
+    <ClCompile Include="spectrumData.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="trackingPlan.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\antennaStatus.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\baseRecord.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\beaconDetection.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <FileType>XSD</FileType>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\common.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <FileType>XSD</FileType>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\digitalReceiver.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\environmentMeasurement.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\freqCal.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\interferer.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\locateOutput.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <SubType>Designer</SubType>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\locationProcessor.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <InlineSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.ixx</InlineSuffix>
+      <ForwardSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">-fwd.hxx</ForwardSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.c</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\logData.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport)</ExportSymbol>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport)</ExportSymbol>
+      <SubType>Designer</SubType>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\orbit.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\rawLocation.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\SAR_TOA_FOA_File_01.01.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\satelliteOutage.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\satelliteTrackCriteria.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\satTrack.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\spectrumData.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <SubType>Designer</SubType>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+    </CXX_Tree_Mapping_Rule>
+    <CXX_Tree_Mapping_Rule Include="..\..\LUTILCommon\src\com\emsgt\lut\il\internal\schema\trackingPlan.xsd">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+      <ProprietaryLicense Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ProprietaryLicense>
+      <HeaderSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.h</HeaderSuffix>
+      <SourceSuffix Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.cpp</SourceSuffix>
+      <GenSerialization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenSerialization>
+      <GenOstream Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenOstream>
+      <ExportSymbol Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__declspec(dllexport);%(ExportSymbol)</ExportSymbol>
+    </CXX_Tree_Mapping_Rule>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="MeolutInternalModelCPP.rc">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(OUTDIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(OUTDIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\..\3rdParty\XSD-3.3\etc\vc-10.0\xsd-cxx-tree.targets" />
+  </ImportGroup>
+</Project>

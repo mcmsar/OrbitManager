@@ -1,0 +1,2708 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" targetNamespace="urn:meoconfig" xmlns:meoconfig="urn:meoconfig">
+<!-- meo
+  <xs:element name="meo">
+    <xs:complexType>
+      <xs:all minOccurs="1">
+        <xs:element type="meoconfig:meoSats" name="sats" />
+	<xs:element type="meoconfig:meoBridge_mappings"  name="bridge_mappings"/>
+        <xs:element type="meoconfig:meobeas"             name="beas"/>
+        <xs:element type="meoconfig:meoantenna_controllers"   name="antenna_controllers"/>
+        <xs:element type="meoconfig:meolpDataManager"  name="lp_data_manager"/>
+        <xs:element type="meoconfig:meoSystem"  name="meo_system"/>
+        <xs:element type="meoconfig:meoCcode"   name="ccode"/>
+        <xs:element type="meoconfig:meofps_configs"   name="fps_configs"/>
+        <xs:element type="meoconfig:meolps_configs"   name="lps_configs"/>
+        <xs:element type="meoconfig:meosps_configs"   name="sps_configs"/>
+        <xs:element type="meoconfig:outbound_msg_configs"   name="outbound_msg_configs"/>
+        <xs:element type="meoconfig:meolocation_parameters"   name="location_parameters"/>
+        <xs:element type="meoconfig:meolp_parameters"   name="lp_parameters"/>
+        <xs:element type="meoconfig:meosp_params"   name="sp_params"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+ -->
+    <xs:element name="sarvtb_config">
+        <xs:complexType>
+            <xs:all minOccurs="1">
+                <xs:element name="disableReqToaFoa" form="unqualified" type="xs:boolean"/>
+                <xs:element name="disableToaFoa" form="unqualified" type="xs:boolean"/>
+                <xs:element name="toaFoaFileType" form="unqualified" type="xs:string"/>
+                <xs:element name="nbToaFoaInFile" form="unqualified" type="xs:integer"/>
+                <xs:element name="pushToaFoaPeriod" form="unqualified" type="xs:integer"/>
+                <xs:element name="extPairCNoThreshold" form="unqualified" type="xs:decimal"/>
+                <xs:element name="cNoThreshold" form="unqualified" type="xs:decimal"/>
+                <xs:element name="disableMccIn" form="unqualified" type="xs:boolean"/>
+                <xs:element name="disableMccOut" form="unqualified" type="xs:boolean"/>
+                <xs:element name="disableMcpIn" form="unqualified" type="xs:boolean"/>
+                <xs:element name="disableMcpOut" form="unqualified" type="xs:boolean"/>
+                <xs:element name="fPredPlanDuration" form="unqualified" type="xs:decimal"/>
+                <xs:element name="fPredPlanElev" form="unqualified" type="xs:decimal"/>
+                <xs:element name="burstStoreTime" form="unqualified" type="xs:integer"/>
+
+                 <xs:element name="generatedScheduleDurationDays" form="unqualified" type="xs:integer"/>
+                 <xs:element name="gcheduleMinElevationDegrees" form="unqualified" type="xs:decimal"/>
+                 <xs:element name="maxToaFoaOutputRecords" form="unqualified" type="xs:integer"/>
+                 <xs:element name="periodToaFoaOutputSeconds" form="unqualified" type="xs:decimal"/>
+                 <!-- <xs:element name="localMeolutId" form="unqualified" type="xs:integer"/> -->
+                 <xs:element name="toaFoaOutputCN0Threshold" form="unqualified" type="xs:decimal"/>
+                 <xs:element name="toaFoaInputCN0Threshold" form="unqualified" type="xs:decimal"/>
+                 <xs:element name="scheduleMinElevationDegrees" form="unqualified" type="xs:decimal"/>
+                 <xs:element name="filterSelfTestBeacons" form="unqualified" type="xs:boolean"/>
+
+            </xs:all>
+            <xs:attribute name="id" use="required" type="xs:string"/>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+	
+	<!-- active beacon config -->
+	<xs:element name="abs_config">
+        <xs:complexType>
+            <xs:all minOccurs="1">
+                <xs:element name="holdInterval" form="unqualified" type="xs:integer"/>
+                <xs:element name="ageOutPeriod" form="unqualified" type="xs:decimal"/>
+                <xs:element name="maxABLObjectCount" form="unqualified" type="xs:integer"/>
+            </xs:all>
+            <xs:attribute name="id" use="required" type="xs:string"/>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+  <!-- sats -->
+    <xs:element name="sats" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:sat" name="sat" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+	
+	<xs:simpleType name="CCSDS_ID">
+		<xs:annotation>
+			<xs:documentation>Satellite Manufacturer unique Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:unsignedInt">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="1024"/>
+		</xs:restriction>
+	
+	</xs:simpleType>
+	<xs:element type="meoconfig:webservices" name="webservices"/>
+	<xs:element type="meoconfig:webservices" name="dc_webservices"/>
+	<xs:element type="meoconfig:webservices" name="fp_webservices"/>
+	<xs:element type="meoconfig:datastreams" name="datastreams"/>
+	<xs:element type="meoconfig:pairs" name="pairs"/>
+	<xs:element type="meoconfig:users" name="users"/>
+	<xs:element type="meoconfig:dc_plugins" name="dc_plugins"/>
+	<xs:element type="meoconfig:collector_output" name="collector_output"/>
+	<xs:element type="meoconfig:antenna_controller" name="antenna_controller"/>
+	<xs:element type="meoconfig:miserver_config" name="miserver_config"/>
+	<xs:element type="meoconfig:socket_server_config" name="socket_server_config"/>
+	<xs:element type="meoconfig:signal_conditioner_config" name="signal_conditioner_config"/>
+	<xs:element type="meoconfig:signal_processor_config" name="signal_processor_config"/>
+	<xs:element type="meoconfig:webservices" name="ps_webservices"/>
+    <xs:element type="meoconfig:ps" name="ps"/>
+<!--	<xs:element type="meoconfig:sp_plugin" name="sp_plugin"/> -->
+
+    <xs:complexType name="sat">
+        <xs:sequence>
+            <xs:element name="info_sat" type="meoconfig:info_sat" form="unqualified"/>
+            <xs:element name="signal_sat"   type="meoconfig:signal_sat" form="unqualified"/>
+            <xs:element name="process" type="meoconfig:process"  form="unqualified"/>
+            <xs:element name="orbit_priority_delay" type="meoconfig:orbit_priority_delay"  form="unqualified" minOccurs="0" maxOccurs='1'/>
+            <xs:element name="orbit" type="meoconfig:orbit_sat"  form="unqualified"/>
+			<xs:element name="CCSDS_ID" type="meoconfig:CCSDS_ID" minOccurs="0" maxOccurs='1'/>
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+
+    </xs:complexType>
+
+
+    <xs:complexType name="info_sat">
+        <xs:sequence>
+            <xs:element name="noradid" form="unqualified" type="xs:integer"/>
+            <xs:element name="constellation" form="unqualified" type="xs:NCName"/>
+            <xs:element name="version" form="unqualified" type="xs:integer"/>
+            <xs:element name="name" form="unqualified" type="xs:string"/>
+            <xs:element name="slot" form="unqualified" type="xs:integer"/>
+            <xs:element name="channel" form="unqualified" type="xs:integer"/>
+            <xs:element name="launch" form="unqualified" type="xs:integer"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="signal_sat">
+        <xs:sequence>
+            <xs:element name="phase_mod" form="unqualified" type="xs:boolean"/>
+            <xs:element name="inversion" form="unqualified" type="xs:boolean"/>
+            <xs:element name="polarization" form="unqualified" type="xs:NCName"/>
+            <xs:element name="bandwidth" form="unqualified" type="xs:integer"/>
+            <xs:element name="dl_frequency" form="unqualified" type="xs:decimal"/>
+            <xs:element name="dl_frequency_var" form="unqualified" type="xs:decimal"/>
+            <xs:element name="group_delay" form="unqualified" type="xs:decimal"/>
+            <xs:element name="group_delay_var" form="unqualified" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="process">
+        <xs:sequence>
+            <xs:element name="bb_frequency" form="unqualified" type="xs:integer"/>
+            <xs:element name="start_frequency" form="unqualified" type="xs:integer"/>
+            <xs:element name="stop_frequency" form="unqualified" type="xs:integer"/>
+            <xs:element name="centre_freq_406" form="unqualified" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+     <xs:complexType name="orbit_priority_delay">
+        <xs:sequence>
+            <xs:element name="orbit_priority_delay_TLE" form="unqualified" type="xs:decimal" default="0.0" />
+            <xs:element name="orbit_priority_delay_SIS" form="unqualified" type="xs:decimal" default="0.0" />
+            <xs:element name="orbit_priority_delay_GSC" form="unqualified" type="xs:decimal" default="0.0" />
+            <xs:element name="orbit_priority_delay_GSC_predict" form="unqualified" type="xs:decimal" default="0.0" />
+       </xs:sequence>
+    </xs:complexType>
+	
+	<xs:complexType name="orbit_sat">
+        <xs:sequence>
+            <xs:element name="priority" form="unqualified" type="xs:integer"/>
+            <xs:element name="position_threshold" form="unqualified" type="xs:decimal"/>
+            <xs:element name="velocity_threshold" form="unqualified" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+   <!-- bridge_mappings 
+    <xs:element name="bridge_mappings" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:mapping" name="mapping"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    -->
+    <xs:element name="bridge_mappings" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:mapping_list" name="mapping_list"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="mapping_list" >
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:mapping" name="mapping"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType  name="mapping" >
+        <xs:all minOccurs="1" maxOccurs="1">
+            <!-- <xs:element name="subsystem_id" type="xs:int" minOccurs="1" maxOccurs="1"/> -->
+            <xs:element name="direction" type="meoconfig:direction_type" />
+            <xs:element name="filter_subsystems" type="meoconfig:int_list_type" />
+            <xs:element name="map_to_type" type="xs:string" />
+            <xs:element name="mq_name" type="xs:string" />
+            <xs:element name="mq_url" type="xs:string" />
+            <xs:element name="pipe_channel" type="xs:int" />
+            <xs:element name="record_size" type="xs:int" />
+            <xs:element name="type_dest" type="meoconfig:msg_type"  default="binary"/>
+            <xs:element name="type_src" type="meoconfig:msg_type"  default="binary"/>
+            <xs:element name="persistent_delivery" type="xs:boolean"  default="true"/>
+            <xs:element name="nb_records" type="xs:int" />
+            <xs:element name="time_interval" type="xs:int" />
+        </xs:all>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+    </xs:complexType>
+
+
+
+    <xs:simpleType name="direction_type">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="mq_to_pipe"/>
+            <xs:enumeration value="pipe_to_mq"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="msg_type">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="text"/>
+            <xs:enumeration value="binary"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="int_list_type">
+        <xs:list itemType="xs:integer"/>
+    </xs:simpleType>
+
+
+<!-- beas -->
+
+    <xs:element name="beas" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:bea" name="bea"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:complexType name="bea">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:bea_info" name="bea_info"/>
+            <xs:element type="meoconfig:location" name="location"/>
+            <xs:element type="meoconfig:signal_bea" name="signal_bea"/>
+            <xs:element type="meoconfig:flags" name="flags"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="bea_info">
+        <xs:all minOccurs="1">
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="message" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="location">
+        <xs:all minOccurs="1">
+            <xs:element name="latitude" type="xs:decimal"/>
+            <xs:element name="longitude" type="xs:decimal"/>
+            <xs:element name="altitude" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="signal_bea" >
+        <xs:all minOccurs="1">
+            <xs:element name="mod_index" type="xs:decimal"/>
+            <xs:element name="power" type="xs:decimal"/>
+            <xs:element name="frequency" type="xs:decimal"/>
+            <xs:element name="reprate" type="xs:decimal"/>
+            <xs:element name="bitrate" type="xs:integer"/>
+            <xs:element name="expected_time" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="flags">
+        <xs:all minOccurs="1">
+            <xs:element name="active" type="xs:boolean"/>
+            <xs:element name="orbit" type="xs:boolean"/>
+            <xs:element name="toa" type="xs:boolean"/>
+            <xs:element name="foa" type="xs:boolean"/>
+            <xs:element name="mcc_suppress" type="xs:boolean"/>
+            <xs:element name="mcc_suppress_bcn_advisory" type="xs:boolean"/>
+            <xs:element name="qms" type="xs:boolean"/>
+            <xs:element name="dailyReport" type="xs:boolean"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+  <!-- antenna_controllers -->
+    <xs:element name="antennas" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:antenna" name="antenna"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+        
+    </xs:element>
+
+
+    <xs:complexType name="antenna" >
+        <xs:all minOccurs="1">
+            <xs:element name="antid" type="xs:integer"/>
+            <xs:element name="antenna_status_check_interval" type="xs:integer"/>
+            <xs:element type="meoconfig:info_ant" name="info_ant"/>
+            <xs:element type="meoconfig:location" name="location"/>
+            <xs:element type="meoconfig:point" name="point"/>
+            <xs:element type="meoconfig:antenna_controller" name="antenna_controller"/>
+            <xs:element type="meoconfig:satellites" name="satellites" minOccurs="0"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="antenna_controller">
+        <xs:sequence>
+            <xs:element type="meoconfig:proxy" name="proxy"/>
+        </xs:sequence>
+        <xs:attribute name="type" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="proxy">
+        <xs:sequence>
+            <xs:element type="meoconfig:ws" name="ws"/>
+        </xs:sequence>
+        <xs:attribute name="classid" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="ws">
+        <xs:all minOccurs="1">
+            <xs:element name="url" type="xs:string"/>
+            <xs:element type="meoconfig:user" name="user"/>
+            <xs:element name="authenticate" type="xs:boolean"/>
+        </xs:all>
+
+    </xs:complexType>
+
+
+
+
+    <xs:complexType name="user">
+        <xs:all minOccurs="1">
+            <xs:element name="username" type="xs:string"/>
+            <xs:element name="password" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+
+  <!-- lp_data_manager -->
+
+
+
+    <xs:element name="data_manager_configs" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:data_manager" name="data_manager" form="unqualified"/>
+            </xs:sequence>
+
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+
+    <xs:complexType name="data_manager">
+        <xs:sequence>
+            <xs:element name="check_period" type="xs:integer"/>
+            <xs:element name="db_drive" form="unqualified" type="xs:string"/>
+            <xs:element name="db_name" form="unqualified" type="xs:string"/>
+            <xs:element name="directory_path" form="unqualified" type="xs:string"/>
+            <xs:element name="min_free_disk_space" form="unqualified" type="xs:integer"/>
+            <xs:element type="meoconfig:data_source_config" name="data_source_config"/>
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="data_source_config">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"  type="meoconfig:data_source" name="data_source" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="data_source">
+        <xs:sequence>
+            <xs:element name="type" form="unqualified" type="xs:string"/>
+            <xs:element name="name" form="unqualified" type="xs:string"/>
+            <xs:element name="time_limit" form="unqualified" type="xs:decimal"/>
+            <xs:element name="max_number_files" form="unqualified" type="xs:integer"/>
+            <xs:element name="max_file_size" form="unqualified" type="xs:integer"/>
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+  <!-- meo_system -->
+
+    <xs:element name="meo_system" >
+        <xs:complexType>
+            <xs:all minOccurs="1">
+                <xs:element type="meoconfig:meolut" name="meolut"/>
+                <xs:element type="meoconfig:clocks" name="clocks"/>
+            </xs:all>
+            <xs:attribute name="id" use="required" type="xs:string"/>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="meolut">
+        <xs:sequence>
+            <xs:element type="meoconfig:info_lut" name="info_lut"/>
+            <xs:element type="meoconfig:security" name="security"/>
+            <xs:element type="meoconfig:location" name="location"/>
+            <xs:element type="meoconfig:component_fps" name="component_fps"/>
+            <xs:element type="meoconfig:component_antennas" name="component_antennas"/>
+			<xs:element type="meoconfig:available_antennas" name="available_antennas" minOccurs="0" maxOccurs="1"/>
+            <xs:element type="meoconfig:component_clocks" name="component_clocks"/>
+            <xs:element type="meoconfig:component_sps" name="component_sps"/>
+            <xs:element type="meoconfig:component_lps" name="component_lps"/>
+            <xs:element type="meoconfig:component_mccs" name="component_mccs"/>
+			<xs:element name="mq_url" type = "xs:string"/>
+			<xs:element name="access_mode" type = "xs:string" default="remote"/>
+			<xs:element name="user_operations_ws_url" type = "xs:string" default=""/>
+            <xs:element type="meoconfig:TrackingModeType" name="trackingMode" default="LOCAL"/>
+           <xs:element type="meoconfig:RedundancyModeType" name="redundancyMode" default="PRIMARY" minOccurs="0" maxOccurs="1"/>
+
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+  <xs:simpleType name="TrackingModeType">
+    <xs:annotation>
+      <xs:documentation>Indicates the mode of tracking.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NOMINAL">
+        <xs:annotation>
+          <xs:documentation>The MEOLUT is tracking using a coordinated tracking plan (from MTCF).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LOCAL">
+        <xs:annotation>
+          <xs:documentation>The MEOLUT is tracking using a self-generated tracking plan.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BACKUP">
+        <xs:annotation>
+          <xs:documentation>The MEOLUT is tracking using a coordinated backup tracking plan.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RedundancyModeType">
+    <xs:annotation>
+      <xs:documentation>Indicates the mode of redundancy.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PRIMARY">
+        <xs:annotation>
+          <xs:documentation>The MEOLUT is the primary server.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SECONDARY">
+        <xs:annotation>
+          <xs:documentation>The MEOLUT is the secondary.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <xs:complexType name="info_lut">
+        <xs:all minOccurs="1">
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="version" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+
+    <xs:complexType name="security">
+        <xs:all minOccurs="1">
+            <xs:element name="public_key_filename" type="xs:string"/>
+            <xs:element name="private_key_filename" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="component_fps">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"  name="component_fp" type="xs:string" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="component_sps">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" name="component_sp" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+	
+    <xs:complexType name="component_lps">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"  name="component_lp" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="component_mccs">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" name="component_mcc" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="info_fp">
+        <xs:all minOccurs="1">
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="hw" type="xs:string"/>
+            <xs:element name="os" type="xs:string"/>
+            <xs:element name="sw" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="fp_url">
+        <xs:attribute name="password" use="required" type="xs:string"/>
+        <xs:attribute name="url" use="required" type="xs:string"/>
+        <xs:attribute name="user_name" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="component_antennas">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"  name="component_antenna" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+	<xs:complexType name="available_antennas">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"  name="available_antenna" type="xs:string" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="info_sp">
+        <xs:all minOccurs="1">
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="hw" type="xs:string"/>
+            <xs:element name="os" type="xs:string"/>
+            <xs:element name="sw" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="info_lp">
+        <xs:all minOccurs="1">
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="hw" type="xs:string"/>
+            <xs:element name="os" type="xs:string"/>
+            <xs:element name="sw" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="dal_config">
+        <xs:all minOccurs="1">
+            <xs:element name="cache_life_span" type="xs:decimal"/>
+            <xs:element name="cache_max_results" type="xs:integer"/>
+            <xs:element name="connection_default" type="xs:string"/>
+            <xs:element name="output_directory" type="xs:string"/>
+            <xs:element name="db_dir" type="xs:string"/>
+			<xs:element name="max_return_records" type="xs:integer"/>
+            <xs:element name="max_pipeline_retry" type="xs:integer"/>
+            <xs:element name="delete_timeout" type="xs:integer"/>
+            <xs:element name="query_timeout" type="xs:integer"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="component_clocks">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" name="component_clock" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+
+
+    <xs:complexType name="clocks">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:clock" name="clock"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="clock">
+        <xs:all minOccurs="1">
+            <xs:element name="time_zone_bias" type="xs:decimal"/>
+            <xs:element name="check_time" type="xs:decimal"/>
+            <xs:element name="check_ephemeris" type="xs:decimal"/>
+            <xs:element name="leap_seconds" type="xs:integer"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+<!--
+    <xs:complexType  name="ants">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:ant" name="ant"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="ant">
+        <xs:all minOccurs="1">
+            <xs:element name="antid" type="xs:integer"/>
+            <xs:element type="meoconfig:info_ant" name="info_ant"/>
+            <xs:element type="meoconfig:location" name="location"/>
+            <xs:element type="meoconfig:point" name="point"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+-->
+
+
+    <xs:complexType name="info_ant">
+        <xs:all minOccurs="1">
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="point">
+        <xs:all minOccurs="1">
+            <xs:element type="xs:string" name="constellation"/>
+            <xs:element name="el_min" type="xs:decimal"/>
+            <xs:element name="el_max" type="xs:decimal"/>
+            <xs:element name="az_min" type="xs:decimal"/>
+            <xs:element name="az_max" type="xs:decimal"/>
+
+            <xs:element type="meoconfig:az_profiles" name="az_profiles"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="az_profiles">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" name="az_profile" type="meoconfig:az_profile"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="az_profile">
+        <xs:all minOccurs="1">
+            <xs:element type="xs:string" name="az"/>
+            <xs:element type="xs:string" name="el"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="mccs">
+        <xs:sequence>
+            <xs:element type="meoconfig:mcc" name="mcc"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="mcc">
+        <xs:all minOccurs="1">
+            <xs:element name="mccid" type="xs:integer"/>
+            <xs:element type="meoconfig:info_mcc" name="info_mcc"/>
+            <xs:element type="meoconfig:location" name="location"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="info_mcc">
+        <xs:all minOccurs="1">
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:element name="networks" >
+        <xs:complexType >
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:network" name="network"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+        
+    <xs:complexType name="network">
+        <xs:all minOccurs="1">
+            <xs:element  name="ip_address" type="xs:string"/>
+            <xs:element  name="host_name" type="xs:string"/>
+            <xs:element  name="description" type="xs:string"/>
+            <xs:element type="meoconfig:user" name="user"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:element name="monitor_configs" >
+        <xs:complexType >
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:monitor_config" name="monitor_config"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="monitor_config">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:equip_warnings" name="warnings"/>
+            <xs:element type="meoconfig:monitor_alarms" name="alarms"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="equip_warnings">
+        <xs:all minOccurs="1">
+            <xs:element  name="equip_temp_max" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="monitor_alarms">
+        <xs:all minOccurs="1">
+            <xs:element  name="freq_report" type="xs:decimal"/>
+        </xs:all>
+    </xs:complexType>
+
+
+<!-- ccodes -->
+    <xs:element name="ccodes">
+        <xs:complexType >
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:ccode" name="ccode"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="ccode">
+        <xs:all minOccurs="1">
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="short_name" type="xs:string"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:element name="fps" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:fp" name="fp"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType  name="fp">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:info_fp" name="info_fp"/>
+            <xs:element type="meoconfig:fp_url" name="fp_url"/>
+            <xs:element  name="component_antenna" type="xs:string"/>
+            <xs:element type="meoconfig:users" name="users"/>
+            <!-- <xs:element type="meoconfig:adboard" name="adboard"/> -->
+            <xs:element type="meoconfig:datastreams" name="datastreams"/>
+			<xs:element type="meoconfig:pairs" name="pairs"/>
+            <!-- <xs:element type="meoconfig:schedule" name="schedule"/> -->
+			<xs:element name="schedule_folder" type="xs:string"/>
+            <xs:element type="meoconfig:webservices" name="dc_webservices"/>
+            <xs:element type="meoconfig:webservices" name="fp_webservices"/>
+            <xs:element type="meoconfig:dc_plugins" name="dc_plugins"/>
+            <xs:element type="meoconfig:collector_output" name="collector_output"/>
+            <xs:element name="data_manager" type="xs:string"/>
+			<xs:element name="services_id" type="xs:string"/>
+			<xs:element name="alarm_min_pps_lost_count" type="xs:integer"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="users">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:user" name="user"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="adboard">
+        <xs:all minOccurs="1">
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="channel_no" type="xs:integer"/>
+            <xs:element name="external_clock" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="datastreams">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:datastream" name="datastream"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="schedule">
+        <xs:sequence>
+            <xs:element name="schedule_folder" type="xs:string"/>
+            <xs:element type="meoconfig:pairs" name="pairs"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="pairs">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:pair" name="pair"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="pair">
+        <xs:all minOccurs="1">
+            <xs:element name="datastream_no" type="xs:integer"/>
+            <xs:element name="antenna_no" type="xs:integer"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+
+
+    <xs:complexType name="dc_plugins">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:modulated" name="modulated"/>
+            <xs:element type="meoconfig:unmodulated" name="unmodulated"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="modulated">
+        <xs:all minOccurs="1">
+            <xs:element name="classid" type="xs:string" />
+            <xs:element name="name" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="unmodulated">
+        <xs:all minOccurs="1">
+            <xs:element name="classid" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+			<xs:element type="meoconfig:unmodulated_config" name="unmodulated_config"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="unmodulated_config">
+			<xs:attribute name="is_ems_antenna" use="required" type="xs:boolean"/>
+    </xs:complexType>
+
+
+
+
+    <xs:complexType name="collector_output">
+        <xs:sequence>
+            <xs:element type="meoconfig:output" name="output" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="output">
+        <xs:all minOccurs="1">
+            <xs:element name="xmitter_id" type="xs:string"/>
+            <xs:element name="max_buffer" type="xs:integer"/>
+            <xs:element type="meoconfig:connection_adress" name="connection_adress"/>
+        </xs:all>
+        <xs:attribute name="adboard" use="required" type="xs:integer"/>
+        <xs:attribute name="adchannel" use="required" type="xs:integer"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="connection_adress">
+        <xs:all minOccurs="1">
+            <xs:element name="ip_address" type="xs:string" />
+            <xs:element name="port_id" type="xs:string" />
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="datastream" mixed="true">
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" type="meoconfig:proxy" name="proxy"/>
+			<xs:element type="meoconfig:adboard" name="adboard"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:integer"/>
+    </xs:complexType>
+
+
+   <xs:complexType name="webservices">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:webservice" name="webservice"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType  name="webservice">
+        <xs:all minOccurs="1">
+            <xs:element name="host" type="xs:string"/>
+            <xs:element name="port_id" type="xs:string" />
+            <xs:element name="backlog" type="xs:integer"/>
+            <xs:element name="authenticate" type="xs:boolean"/>
+			<xs:element type="meoconfig:users" name="users"/>
+            <xs:element type="meoconfig:extras" name="extras"/>
+            <xs:element name="ssl_keyfile" type="xs:string"/>
+            <xs:element name="ssl_cafile" type="xs:string"/>
+            <xs:element name="ssl_password" type="xs:string"/>
+            <xs:element name="use_ssl" type="xs:boolean"/>
+        </xs:all>
+        <xs:attribute name="classid" type="xs:string" use="required"/>
+        <xs:attribute name="name" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+
+    <xs:complexType  name="extras">
+        <xs:choice>
+            <xs:element type="meoconfig:fp_extras" name="fp_extras"/>
+            <xs:element type="meoconfig:plugin" name="plugin"/>
+        </xs:choice>
+    </xs:complexType>
+
+
+    <xs:complexType  name="fp_extras">
+        <xs:attribute name="classid" use="required" type="xs:string"/>
+        <xs:attribute name="name" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="plugin">
+        <xs:sequence>
+            <xs:element name="temp_dir" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="classid" type="xs:string" use="required"/>
+        <xs:attribute name="name" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType mixed="true" name="config">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" name="wave_form_file" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+
+  <!-- lps_configs -->
+    <xs:element name="lps" >
+        <xs:complexType >
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:lp" name="lp"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="lp">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:info_lp" name="info_lp"/>
+            <xs:element type="meoconfig:users" name="users"/>
+            <xs:element type="meoconfig:log_aggregator_config" name="log_aggregator_config"/>
+            <xs:element type="meoconfig:gnss" name="gnss"/>
+            <xs:element type="meoconfig:orbit_distributor" name="orbit_distributor"/>
+            <xs:element type="meoconfig:webservices" name="webservices"/>
+			<xs:element type="meoconfig:webservices" name="ps_webservices"/>
+            <xs:element name="component_clock" type="xs:string"/>
+            <xs:element name="lp_parameter" type="xs:string"/>
+            <xs:element name="data_manager" type="xs:string"/>
+			<xs:element name="services_id" type="xs:string"/>
+            <xs:element type="meoconfig:dal_config" name="dal_config"/>
+			<xs:element name="lpc_control_file_directory" type = "xs:string"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="log_aggregator_config">
+        <xs:all minOccurs="1">
+            <xs:element name="max_filesize_mb" type="xs:integer"/>
+            <xs:element name="output_period_minutes" type="xs:integer"/>
+            <xs:element name="output_folder" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="gnss">
+        <xs:all minOccurs="1">
+            <xs:element name="gnss_type" type="xs:string"/>
+            <xs:element name="ip_address" type="xs:string" />
+            <xs:element name="port_id" type="xs:string" />
+			<xs:element name="password" type="xs:string" />
+            <xs:element name="allowed_gps_time_difference" type="xs:integer"/>
+            <xs:element name="seconds_before_report_gps_failure" type="xs:integer"/>
+            <xs:element name="seconds_unreasonable_gps_time_difference" type="xs:integer"/>
+            <xs:element name="override_date_on_sync" type="xs:boolean"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="orbit_distributor">
+        <xs:all minOccurs="1">
+            <xs:element name="period" type="xs:integer"/>
+            <xs:element type="meoconfig:folders" name="folders"/>
+            <xs:element type="meoconfig:fps_orb" name="fps_orb"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="folders">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:folder" name="folder"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="folder">
+        <xs:all minOccurs="1">
+            <xs:element name="folder_data" type="xs:string"/>
+            <xs:element name="index" type="xs:string"/>
+        </xs:all>
+        <xs:attribute name="path" type="xs:string" use="required"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType  name="fps_orb">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:fp_orb" name="fp_orb"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType  name="fp_orb">
+        <xs:all minOccurs="1">
+            <xs:element name="url" type="xs:string"/>
+            <xs:element type="meoconfig:user" name="user"/>
+        </xs:all>
+    </xs:complexType>
+
+
+  <!-- sps_configs -->
+    <xs:element name="sps" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:sp" name="sp"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:complexType name="sp">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:info_sp" name="info_sp"/>
+			<xs:element type="meoconfig:miserver_config" name="miserver_config"/> 
+            <xs:element type="meoconfig:signal_processor_config" name="signal_processor_config"/>
+            <xs:element type="meoconfig:signal_conditioner_config" name="signal_conditioner_config"/>
+            <xs:element type="meoconfig:socket_server_config" name="socket_server_config"/>
+            <xs:element name="sp_parameter" type="xs:string"/>
+            <xs:element name="data_manager" type="xs:string"/>
+			<xs:element name="services_id" type="xs:string"/> 
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+     <xs:complexType name="signal_processor_config">
+        <xs:sequence>
+        	<xs:element name="input" type="xs:string" />
+        	<xs:element name="processed" type="xs:string" />
+        	<xs:element name="failed" type="xs:string" />
+            <xs:element type="meoconfig:sp_plugins" name="sp_plugins"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+
+    <xs:complexType name="sp_plugins">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:sp_plugin" name="sp_plugin"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="sp_plugin">
+        <xs:all minOccurs="1">
+            <xs:element name="classid" type="xs:string" />
+            <xs:element name="name" type="xs:string"/>
+            <xs:element type="meoconfig:configs" name="configs"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="configs">
+        <xs:all minOccurs="1">
+            <xs:element name="output_url" type="xs:string"/>
+            <xs:element type="meoconfig:d_plugin" name="detector_plugin"/>
+            <xs:element type="meoconfig:d_plugin" name="decoder_plugin"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+
+
+    <xs:complexType name="d_plugin">
+        <xs:all minOccurs="1">
+            <xs:element name="classid" type="xs:string" />
+            <xs:element name="name" type="xs:string"/>
+			<!-- <xs:element name="config" type="xs:string"/> -->
+            <xs:element type="meoconfig:plugin_config" name="config"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="plugin_config">
+        <xs:all>
+            <xs:element name="wave_form_file" type="xs:string"  minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="signal_conditioner_config">
+        <xs:all minOccurs="1">
+            <xs:element name="threads" type="xs:integer"/>
+            <xs:element name="raw" type="xs:string"/>
+            <xs:element name="processed" type="xs:boolean"/>
+            <xs:element name="conditioned" type="xs:boolean"/>
+            <xs:element name="new_file_period" type="xs:integer"/>
+            <xs:element type="meoconfig:sp_scc" name="sp_scc"/>
+            <xs:element type="meoconfig:conditioners" name="conditioners"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="sp_scc">
+        <xs:all minOccurs="1">
+            <xs:element name="inproc" type="xs:boolean"/>
+            <xs:element type="xs:string" name="sp_config"/>
+        </xs:all>
+    </xs:complexType>
+	
+    <xs:complexType name="conditioners">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:class_id_type" name="conditioner"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="class_id_type">
+        <xs:all minOccurs="1">
+            <xs:element name="classid" type="xs:string" />
+            <xs:element name="name" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="miserver_config">
+        <xs:all minOccurs="1">
+			<xs:element name="output_calib406_data" type="xs:boolean"/>
+            <xs:element type="meoconfig:input" name="input"/>
+            <xs:element type="meoconfig:mi_output" name="output"/>
+            <xs:element type="meoconfig:d_plugin" name="sarr_conversion_plugin"/>
+            <xs:element type="meoconfig:class_id_type" name="integration_plugin"/>
+            <xs:element type="meoconfig:d_plugin" name="correlation_plugin"/>
+            <xs:element type="meoconfig:d_plugin" name="calib_406_conversion_plugin"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="input">
+        <xs:all minOccurs="1">
+            <xs:element name="sarr_url" type="xs:string"/>
+            <xs:element name="sarr_ext_url" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="mi_output">
+        <xs:sequence>
+            <xs:element name="c406url" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="socket_server_config">
+        <xs:sequence>
+            <xs:element type="meoconfig:ports" name="ports"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="ports">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:port" name="port"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="port">
+        <xs:all minOccurs="1">
+            <xs:element name="ip_address" type="xs:string" />
+            <xs:element name="port_id" type="xs:string" />
+            <xs:element name="threads" type="xs:integer"/>
+            <xs:element name="max_threads" type="xs:integer"/>
+            <xs:element name="handler_id" type="xs:string"/>
+            <xs:element name="recv_buffer_size" type="xs:integer"/>
+            <xs:element type="meoconfig:handler_configuration" name="handler_configuration"/>
+        </xs:all>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="handler_configuration">
+        <xs:all minOccurs="1">
+            <xs:element name="overlap" type="xs:decimal"/>
+            <xs:element name="wave_period" type="xs:integer"/>
+            <xs:element name="output_dir" type="xs:string"/>
+            <xs:element name="allow_output_size_increase" type="xs:boolean"/>
+            <xs:element name="filter_original" type="xs:boolean"/>
+            <xs:element name="identify_overlap" type="xs:boolean"/>
+            <xs:element name="max_wave_size" type="xs:integer"/>
+        </xs:all>
+    </xs:complexType>
+
+	<!-- Outbound (external) messaging -->
+	
+	<xs:element name="outbound_msg_configs" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:outbound_msg_config" name="outbound_destinations"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+	
+	<xs:complexType name="outbound_msg_config">
+		<xs:annotation>
+			<xs:documentation>Configuration of message output to a single external destination.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="transport" type="meoconfig:transport" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="status_config" type="meoconfig:status_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="alert_config" type="meoconfig:alert_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="interference_config" type="meoconfig:interference_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="rcc_config" type="meoconfig:rcc_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="toafoa_config" type="meoconfig:toafoa_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="archive_config" type="meoconfig:archive_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="orbit_config" type="meoconfig:orbit_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="trackingplan_config" type="meoconfig:trackingplan_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="statusreport_config" type="meoconfig:statusreport_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="performancereport_config" type="meoconfig:performancereport_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="meolutStatus_config" type="meoconfig:meolutStatus_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="linkmessage_config" type="meoconfig:linkmessage_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="dailyreport_config" type="meoconfig:dailyreport_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="heartbeat_config" type="meoconfig:heartbeat_output_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="dailytrackingreport_config" type="meoconfig:trackingDailyreport_output_config" minOccurs="0" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="id" type="xs:string" use="required">
+			<xs:annotation>
+				<xs:documentation>A unique identifier for this outbound message configuration.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="destination_id" type="xs:unsignedInt" use="required">
+			<xs:annotation>
+				<xs:documentation>The (LUT/MCC) identifier of the message(s) destination.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="enabled" type="xs:boolean" use="required">
+			<xs:annotation>
+				<xs:documentation>Flag for enabling/disabling this configuration instance.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="src_alias" type="xs:string" use="required">
+			<xs:annotation>
+				<xs:documentation>Source (sending LUT) alias name used in filename creation for C/S compliant messages that follow the SRC_DEST_Sequence.txt format.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="dest_alias" type="xs:string" use="required">
+			<xs:annotation>
+				<xs:documentation>Destination alias name used in filename creation for C/S compliant messages that follow the SRC_DEST_Sequence.txt format.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="archive_behaviour" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>Enable/disable archive behaviour. If enabled, data is stored at archive destination in a sub-folder named with the current data (using the format yyyyMMdd). </xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+ 	</xs:complexType>
+	
+	
+	<xs:complexType name="transport">
+		<xs:annotation>
+			<xs:documentation>The base type for message transportation.</xs:documentation>
+		</xs:annotation>
+	</xs:complexType>
+	
+	<xs:complexType name="ftptransport">
+		<xs:annotation>
+			<xs:documentation>FTP type message transport.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="meoconfig:transport">
+				<xs:attribute name="host" type="xs:string" use="required"/>
+				<xs:attribute name="user" type="xs:string" use="required"/>
+				<xs:attribute name="pwd" type="xs:string" use="required"/>
+				<xs:attribute name="port" type="xs:integer" use="optional"/>
+				<xs:attribute name="folder" type="xs:string" use="optional"/>
+				<xs:attribute name="connectTimeout" type="xs:unsignedInt" use="optional">
+					<xs:annotation>
+						<xs:documentation>FTP connection timeout in milliseconds.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="commandTimeout" type="xs:unsignedInt" use="optional">
+					<xs:annotation>
+						<xs:documentation>FTP command timeout in milliseconds.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="mode" type="meoconfig:ftp_mode" use="optional">
+					<xs:annotation>
+						<xs:documentation>The FTP mode to use.  Default is passive.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+		
+	</xs:complexType>
+	
+	<xs:complexType name="filetransport">
+		<xs:annotation>
+			<xs:documentation>File copy type message transport.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="meoconfig:transport">
+				<xs:attribute name="folder" type="xs:string" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:simpleType name="ftp_mode">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PASSIVE"/>
+			<xs:enumeration value="ACTIVE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:complexType name="message_format">
+		<xs:annotation>
+			<xs:documentation>
+			Specifies a message format, including both the format style and
+			the file extension for messages sent as files.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="style" type="xs:string" use="optional"/>
+		<xs:attribute name="extension" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>
+				Specifies a file extension.  E.g., for xml format messages, "xml" (without quotes); 
+				for SITs use "txt".
+				</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="compression" type="meoconfig:compression_type" default="NONE">
+			<xs:annotation>
+				<xs:documentation>Used to specify message compression prior to
+				output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:simpleType name="compression_type">
+		<xs:annotation>
+			<xs:documentation>Type of compression to apply.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NONE"/>
+			<xs:enumeration value="ZIP"/>
+			<xs:enumeration value="ZIP_WITH_MD5">
+				<xs:annotation>
+					<xs:documentation>ZIP the message and include an MD5 checksum
+					of the file in the archive.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:complexType name="status_format">
+		<xs:annotation>
+			<xs:documentation>Format specifiers for status type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="status_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a Status message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="warning_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a Warning message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="alarm_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an Alarm message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="alert_format">
+		<xs:annotation>
+			<xs:documentation>Format specifiers for alert type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="unlocated_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an Unlocated Alert message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="located_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a Located Alert message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="interference_format">
+		<xs:annotation>
+			<xs:documentation>Format specifiers for interference type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="interference_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an Interference message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+		
+	<xs:complexType name="status_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of status type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:status_format" minOccurs="1" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="send_status" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Status type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="send_warning" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Warning type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="send_alarm" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Alarm type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="alert_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of alert type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:alert_format" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="filter" type="meoconfig:alert_output_filter_config" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="qms_beacon" type="meoconfig:alert_output_qms_beacon_config" minOccurs="0" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="send_unlocated" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Unlocated Alert type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="send_located" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Located Alert type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="rcc_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of alert type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:alert_format" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="filter" type="meoconfig:alert_output_filter_config" minOccurs="0" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="send_unlocated" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Unlocated Alert type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="send_located" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Located Alert type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="interference_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of interference type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:interference_format" minOccurs="1" maxOccurs="1"/>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="heartbeat_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of heartbeat type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="1" maxOccurs="1"/>
+		</xs:all>		
+	</xs:complexType>
+	
+	<xs:complexType name="alert_output_qms_beacon_config">
+		<xs:annotation>
+			<xs:documentation>QMS Filter configuration for outbound alerts.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="beacon_id" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>15 Hex beacon identifier to filter out.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		
+	</xs:complexType>
+	<xs:complexType name="alert_output_filter_config">
+		<xs:annotation>
+			<xs:documentation>Filter configuration for outbound alerts.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="beacon_id" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>15 Hex beacon identifier to filter out.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="filter_basedOn_region" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from bursts should be filtered based on SRR region.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="regions_list" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from SRRs should be filtered based on the given list.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="filter_self_test" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from self-test bursts should be filtered.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="filter_orbitography_bcns" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from orbitography bursts should be filtered.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="force_not_filter_orbitography_bcns" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>	force_not_filter_orbitography_bcns configuration flag is meant (if is set to true) to force the MEOLUT 
+									to send all alerts of Orbitography beacons to the destination specified in that route.
+				 self-test bursts should be filtered.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="filter_normal" type="xs:boolean" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from normal beacon bursts should be filtered.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="select_countrycode" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from specified country code should be filtered.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="select_waveformId" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that alerts originating from specified waveform identifier should be filtered.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		
+	</xs:complexType>
+	
+	<xs:complexType name="toafoa_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of toa/foa type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:toafoa_format" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="filter" type="meoconfig:toafoa_output_filter_config" minOccurs="0" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="send_toafoa" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether toa/foa type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="toafoa_output_filter_config">
+		<xs:annotation>
+			<xs:documentation>Filter configuration for outbound toa/foa data.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="filtered_lut_id" type="xs:integer" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Filter out TOA/FOA from this LUT ID from the data stream.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="outputForeign" type="xs:boolean" default="false">
+			<xs:annotation>
+				<xs:documentation>
+					When true, TOA/FOA data received from foreign/external LUTs will be output.
+					Note that the foreign data is still subject to any filtering configured
+					in the filtered_lut_id element.
+				</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="filter_self_test" type="xs:boolean" default="false">
+			<xs:annotation>
+				<xs:documentation>Flag indicating that TOA/FOA originating from self-test bursts should be filtered.  Default is false.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="toafoa_format">
+		<xs:annotation>
+			<xs:documentation>Format specifiers for toa/foa type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a TOA/FOA message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="archive_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of archive type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an archive message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="trackingplan_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of tracking plan type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an tracking plan message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_trackingplan" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether tracking plan type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+
+	<xs:complexType name="meolutStatus_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of MeolutStatus  messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an meolut status message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_meolutStatus" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether meolut status messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+		
+	<xs:complexType name="orbit_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of orbit type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:orbit_format" minOccurs="1" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="send_orbit" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether Orbit type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="orbit_format">
+		<xs:annotation>
+			<xs:documentation>Format specifiers for alert type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="orbit_msg_format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an Orbit message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="statusreport_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of status report type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for an status report message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="performancereport_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of performance report type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a performance report message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="linkmessage_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of performance report type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a performance report message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="dailyreport_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of daily report type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a performance report message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	
+		<xs:complexType name="trackingDailyreport_output_config">
+		<xs:annotation>
+			<xs:documentation>Configuration for output of daily report type messages.</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="format" type="meoconfig:message_format" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A reference to the name of the format specifier for a performance report message.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+		<xs:attribute name="send_archive" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>Indicates whether archive type messages should be output.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+
+    <xs:element name="location_parameters" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:data" name="data"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:complexType name="data">
+        <xs:all minOccurs="1">
+            <xs:element name="wprocess_data_type" type="xs:integer"/>
+            <xs:element name="dfoa_weight" type="xs:decimal"/>
+            <xs:element name="dtoa_weight" type="xs:decimal"/>
+            <xs:element name="iiterations_max" type="xs:integer"/>
+            <xs:element name="iiterations_min" type="xs:integer"/>
+            <xs:element name="imin_points" type="xs:integer"/>
+            <xs:element name="dstddev_max" type="xs:decimal"/>
+            <xs:element name="dxyz_max" type="xs:decimal"/>
+            <xs:element name="dfoabias_max" type="xs:decimal"/>
+            <xs:element name="dtoabias_max" type="xs:decimal"/>
+            <xs:element name="dxyz_min" type="xs:decimal"/>
+            <xs:element name="dfoabias_min" type="xs:decimal"/>
+            <xs:element name="dtoabias_min" type="xs:decimal"/>
+            <xs:element name="dmeo_time_offset" type="xs:decimal"/>
+            <xs:element name="dgeo_time_offset" type="xs:decimal"/>
+            <xs:element name="dmaxfoa_noise" type="xs:decimal"/>
+            <xs:element name="dmaxtoa_noise" type="xs:decimal"/>
+            <xs:element name="boutput_encoded" type="xs:integer"/>
+            <xs:element name="btest_process_flag" type="xs:integer"/>
+            <xs:element name="bsingle_burst_only" type="xs:integer"/>
+            <xs:element name="bref_beacon_option" type="xs:integer"/>
+            <xs:element name="doutput_time_interval" type="xs:decimal"/>
+            <xs:element name="iremove_sat" type="xs:string"/>
+            <xs:element name="iremove_lut" type="xs:string"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+<!-- lp_parameters -->
+
+    <xs:element name="lp_params" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:lp_param" name="lp_param"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:complexType  name="lp_param">
+        <xs:all minOccurs="1">
+            <xs:element type="meoconfig:ps" name="ps"/>
+            <!-- <xs:element type="meoconfig:abs" name="abs"/> -->
+            <xs:element type="meoconfig:calibration" name="calib"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="ps">
+        <xs:all minOccurs="1">
+          <xs:element type="xs:string" name="output"/>
+          <xs:element type="meoconfig:schedule_lp" name="schedule_lp"/>
+          <xs:element type="meoconfig:class_id_type" name="schedule_generator" maxOccurs="1"/>
+          <xs:element type="meoconfig:testlocations" name="testlocations"/>
+            <xs:element type="meoconfig:fps_config" name="fps_config"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="testlocations">
+        <xs:sequence>
+            <xs:element type="meoconfig:location" name="test_location"  minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+  <xs:complexType  name="schedule_lp">
+        <xs:all minOccurs="1">
+            <xs:element name="leo_max" type="xs:integer"/>
+            <xs:element name="geo_max" type="xs:integer"/>
+            <xs:element name="meo_max" type="xs:integer"/>
+            <xs:element name="jdop_factor" type="xs:decimal"/>
+            <xs:element name="min_separation_angle" type="xs:decimal"/>
+            <xs:element name="min_pass_duration" type="xs:integer"/>
+            <xs:element name="max_pass_duration" type="xs:integer"/>
+            <xs:element type="meoconfig:satellites" name="satellites"/>
+        </xs:all>
+        <xs:attribute name="auto_generate" use="required" type="xs:boolean"/>
+        <xs:attribute name="check_period" use="required" type="xs:integer"/>
+        <xs:attribute name="duration" use="required" type="xs:integer"/>
+        <xs:attribute name="lutid" use="required" type="xs:integer"/>
+        <xs:attribute name="min_elevation" use="required" type="xs:integer"/>
+        <xs:attribute name="post_pass" use="required" type="xs:integer"/>
+        <xs:attribute name="prepass" use="required" type="xs:integer"/>
+        <xs:attribute name="startup" use="required" type="xs:boolean"/>
+        <xs:attribute name="track_and_scan" use="required" type="xs:boolean"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="satellites">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:satellite" name="satellite"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="satellite">
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="fps_config">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:fp_config" name="fp_config"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="fp_config">
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType  name="abs">
+        <xs:all minOccurs="1">
+            <xs:element name="prime_on_start" type="xs:boolean"/>
+            <xs:element name="ignore_confirmation_rules" type="xs:boolean"/>
+            <xs:element name="msg_force_update" type="xs:boolean"/>
+                
+            <xs:element name="beacon_ageout" type="xs:decimal"/>
+            <xs:element name="substitute_ageout" type="xs:decimal"/>
+            <xs:element name="process_locate" type="xs:boolean"/>
+            <xs:element name="process_calib406" type="xs:boolean"/>
+                
+            <xs:element name="max_fs_error" type="xs:integer"/>
+            <xs:element name="max_pdf1_error" type="xs:integer"/>
+     
+            <xs:element name="max_pdf2_err" type="xs:integer"/>
+               
+                
+            <xs:element name="msg_max_interval" type="xs:decimal"/>
+            <xs:element name="bea_conage_out" type="xs:decimal"/>
+                
+                
+                
+            <xs:element name="transmit_rate" type="xs:integer"/>
+            <xs:element name="maximum_capacity" type="xs:integer"/>
+            <xs:element name="max_time_std_dev" type="xs:decimal"/>
+            <xs:element name="max_freq_std_dev" type="xs:decimal"/>
+            <xs:element name="max_hdop" type="xs:decimal"/>
+
+            <xs:element name="max_cluster_radius" type="xs:decimal"/>
+            <xs:element name="min_total_sats" type="xs:integer"/>
+            <xs:element name="min_geo_sats" type="xs:integer"/>
+            <xs:element name="min_leo_sats" type="xs:integer"/>
+            <xs:element name="min_meo_sats" type="xs:decimal"/>
+                
+               
+            <xs:element name="proximity_threshold" type="xs:integer"/>
+            <xs:element name="ref_beacon_accuracy_warning" type="xs:integer"/>
+            <xs:element name="ref_beacon_accuracy_alarm" type="xs:integer"/>
+            <xs:element name="update_period" type="xs:integer"/>
+              
+        </xs:all>
+    </xs:complexType>
+
+
+
+<!-- sp_params -->
+
+    <xs:element name="sp_params" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" type="meoconfig:sp_param" name="sp_param"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+
+    <xs:complexType name="sp_param">
+        <xs:all minOccurs="1">
+            <xs:element name="peak_width" type="xs:integer"/>
+            <xs:element name="ps_threshold_mult" type="xs:decimal"/>
+            <xs:element name="corr_coef_threshold" type="xs:decimal"/>
+            <xs:element name="shift_index_threshold" type="xs:integer"/>
+            <xs:element name="max_detections" type="xs:integer"/>
+            <xs:element name="max_group_count" type="xs:integer"/>
+            <xs:element name="max_subgroup_count" type="xs:integer"/>
+            <xs:element name="min_power_level" type="xs:decimal"/>
+            <xs:element name="freq_range_hz" type="xs:decimal"/>
+            <xs:element name="time_range_seconds" type="xs:decimal"/>
+            <xs:element name="ageout_seconds" type="xs:decimal"/>
+            <xs:element name="max_out_of_spec_window_bit_errors" type="xs:integer"/>
+            <xs:element name="max_window_bit_errors" type="xs:integer"/>
+            <xs:element name="max_fs_errors" type="xs:integer"/>
+            <xs:element name="max_pdf1_errors" type="xs:integer"/>
+            <xs:element name="max_pdf2_errors" type="xs:integer"/>
+            <xs:element name="freq_offset" type="xs:decimal"/>
+            <xs:element name="time_offset" type="xs:decimal"/>
+            <xs:element name="sync_bits_count" type="xs:integer"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+
+
+    <xs:complexType name="calibration">
+        <xs:all minOccurs="1">
+            <xs:element name="alarm_count" type="xs:integer"/>
+            <xs:element name="alarm_threshold" type="xs:integer"/>
+            <xs:element name="freq_filter_gain" type="xs:decimal"/>
+            <xs:element name="freq_filter_threshold" type="xs:decimal"/>
+            <xs:element name="time_filter_gain" type="xs:decimal"/>
+            <xs:element name="time_filter_threshold" type="xs:decimal"/>
+			<xs:element name="CNR_filter_threshold" type="xs:decimal"/>
+			<xs:element name="frame_bit_threshold" type="xs:integer"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:complexType name="calib_exclusions">
+        <xs:all minOccurs="1">
+            <xs:element name="luts" type="meoconfig:int_list_type" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="sats" type="meoconfig:int_list_type" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="lut_ant" type="meoconfig:lut_ant" minOccurs="0"/>
+            <xs:element name="lut_sat" type="meoconfig:lut_sat" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="lut_ant">
+        <xs:all minOccurs="1">
+            <xs:element name="lut_id" type="xs:int" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="antenna_ids" type="meoconfig:int_list_type" minOccurs="1" maxOccurs="1"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="lut_sat">
+        <xs:all minOccurs="1">
+            <xs:element name="lut_id" type="xs:int" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="sat_ids" type="meoconfig:int_list_type" minOccurs="1" maxOccurs="1"/>
+        </xs:all>
+    </xs:complexType>
+
+
+    <xs:element name="services_configs" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element  maxOccurs="unbounded" type="meoconfig:services" name="services"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+
+    <xs:complexType name="services">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" type="meoconfig:service" name="service" />
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+        <xs:attribute name="check_period" use="required" type="xs:decimal"/>
+        <xs:attribute name="version" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="service">
+        <xs:all minOccurs="1">
+            <xs:element  name="name" type="xs:string"/>
+            <xs:element  name="restart" type="xs:string"/>
+            <xs:element  name="priority" type="xs:integer"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:element name="luts" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element  maxOccurs="unbounded" type="meoconfig:lut" name="lut"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="lut">
+        <xs:all minOccurs="1">
+            <xs:element  name="info_lut" type="meoconfig:info_lut"/>
+            <xs:element  name="location" type="meoconfig:location"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:element name="warnings" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element  maxOccurs="unbounded" type="meoconfig:warning" name="warning"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="warning">
+        <xs:all minOccurs="1">
+            <xs:element  name="description" type="xs:string"/>
+            <xs:element  name="value" type="xs:decimal"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:element name="alarms" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element  maxOccurs="unbounded" type="meoconfig:alarm" name="alarm"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="alarm">
+        <xs:all minOccurs="1">
+            <xs:element  name="description" type="xs:string"/>
+            <xs:element  name="value" type="xs:decimal"/>
+        </xs:all>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+    </xs:complexType>
+
+	<xs:element name="archives" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element  maxOccurs="unbounded" type="meoconfig:archive" name="archive"/>
+            </xs:sequence>
+            <xs:attribute name="version" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="archive">
+        <xs:attribute name="id" use="required" type="xs:string"/>
+        <xs:attribute name="collection_name" use="required" type="xs:string"/>
+        <xs:attribute name="marker_age_seconds" use="required" type="xs:int"/>
+        <xs:attribute name="purge_age_days" use="required" type="xs:decimal"/>
+        <xs:attribute name="max_records" use="required" type="xs:int"/>
+        <xs:attribute name="purge_only" use="required" type="xs:boolean"/>
+        <xs:attribute name="archive_frequency" type="xs:string"/>
+    </xs:complexType>
+    
+    <!-- Status Monitor Configuration Start -->
+    
+	<xs:element name="status_monitor_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for the MEOLUT's Status Monitoring
+			subsystem.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="system" type="meoconfig:system_status_config" minOccurs="1" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="version" use="required" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:complexType name="monitored_item">
+		<xs:attribute name="id" type="xs:string" use="required">
+			<xs:annotation>
+				<xs:documentation>Unique identifier.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+			<xs:attribute name="enabled" type="xs:boolean" use="optional"  default="true">
+					<xs:annotation>
+						<xs:documentation>This will make sure the compoent is enabled to communicate to MCC while status get into waring or error.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>		
+				<xs:attribute name="defaultExpiryTimeInMins" type="xs:int" use="optional"  default="20">
+					<xs:annotation>
+						<xs:documentation>The default Expiry time in minutes used to calculate the exipre date tiem.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="resendInMins" type="xs:int" use="optional"  default="0">
+					<xs:annotation>
+						<xs:documentation>resending time in minutes for sending SIT message .</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+	</xs:complexType>
+	
+	<xs:complexType name="system_status_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for system level monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+				<xs:sequence>
+					<xs:element name="subsystem" type="meoconfig:subsystem_status_config" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="group" type="meoconfig:group_status_config" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				
+				<xs:attribute name="type" type="meoconfig:system_type" use="required" />
+				<xs:attribute name="one_raises_alarm" type="xs:boolean" use="required" >
+					<xs:annotation>
+						<xs:documentation>Flag to determine whether one component in 
+						alarm/critical state leads to alarm/critical state for the subsystem.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="name" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:complexType name="group_status_config">
+		<xs:annotation>
+			<xs:documentation>Specifies a group of subsystems that combined to provide a summary value.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+				<xs:sequence>
+					<xs:element name="subsystem" type="meoconfig:subsystem_status_config" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="min_critical" type="xs:int">
+					<xs:annotation>
+						<xs:documentation>Minimum subsystems in critical status to trigger group into critical status.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="description" type="xs:string" use="optional" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:complexType name="subsystem_status_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for subsystem level monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+    			<xs:sequence>
+					<xs:element name="component" type="meoconfig:component_status_config" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				
+				<xs:attribute name="description" type="xs:string" use="optional" />
+				<xs:attribute name="one_raises_alarm" type="xs:boolean" use="required" >
+					<xs:annotation>
+						<xs:documentation>A single component alarm results in a subsystem alarm.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="type" type="meoconfig:subsystem_status_type" use="required" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:simpleType name="subsystem_status_type">
+		<xs:annotation>
+			<xs:documentation>Type of subsystem being monitored.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Antenna"/>
+			<xs:enumeration value="FP"/>
+			<xs:enumeration value="SP"/>
+			<xs:enumeration value="LP"/>
+			<xs:enumeration value="IP"/>
+			<xs:enumeration value="DMP"/>
+			<xs:enumeration value="FES"/>
+			<xs:enumeration value="Environment"/>
+			<xs:enumeration value="ReceiverChain"/>
+			<xs:enumeration value="GNSS"/>
+			<xs:enumeration value="MTCFLink"/>
+			<xs:enumeration value="MCCLink"/>
+			<xs:enumeration value="TOAFOALink"/>
+			<xs:enumeration value="MCCFTPServer"/>
+			<xs:enumeration value="MCPFTPServer"/>
+			<xs:enumeration value="TOAFOAServer"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+  <xs:complexType name="component_status_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for component level monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+    			<xs:sequence>
+    				<xs:element name="parameter" type="meoconfig:status_parameter_config" minOccurs="0" maxOccurs="unbounded"/>
+    			</xs:sequence>
+				<xs:attribute name="description" type="xs:string" use="required" />
+				<xs:attribute name="update_rate" type="xs:int" use="optional" >
+					<xs:annotation>
+						<xs:documentation>Expected period between reception of component status updates in seconds.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="component_type" type="meoconfig:monitor_component_type" use="required" >
+					<xs:annotation>
+						<xs:documentation>The type of component.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="source_id" type="xs:int" use="optional" >
+					<xs:annotation>
+						<xs:documentation>For use when analyzing input data to generate a component status.  The source id can be used to
+						filter data to that coming from a single source where multiple sources of the data are possible.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+					
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:simpleType name="monitor_component_type">
+		<xs:annotation>
+			<xs:documentation>Type of component being monitored.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+		    <xs:enumeration value="SERVICE"/>
+			<xs:enumeration value="GNSS"/>
+			<xs:enumeration value="MTCF_LINK"/>
+			<xs:enumeration value="MCC_LINK"/>
+			<xs:enumeration value="TOAFOA_INBOUND"/>
+			<xs:enumeration value="TOAFOA_LINK"/>
+			<xs:enumeration value="ANTENNA"/>
+			<xs:enumeration value="FP_COLLECTOR"/>
+			<xs:enumeration value="MCC"/>
+			<xs:enumeration value="MCP"/>
+			<xs:enumeration value="TOAFOA"/>
+		    <!-- Hardware -->
+			<xs:enumeration value="AGC_MONITOR"/>
+			<xs:enumeration value="CALIBRATION_MONITOR"/>
+			<xs:enumeration value="ONE_PPS_MONITOR"/>
+			<xs:enumeration value="REF_BEACON_MONITOR"/>
+			<xs:enumeration value="SAR_SIGNAL_MONITOR"/>
+			<xs:enumeration value="ACU_TEMP_MONITOR"/>
+			<xs:enumeration value="NETWORK_INTERFACE_MONITOR"/>
+			<xs:enumeration value="DISK_SPACE_MONITOR"/>	
+			<xs:enumeration value="AVAILABLE_DISK_SPACE_MONITOR"/>	
+			<xs:enumeration value="POWER_SUPPLY_MONITOR"/>
+			<xs:enumeration value="AVAILABLE_PHYSICAL_MEMORY_MONITOR"/>
+			<xs:enumeration value="PHYSICAL_MEMORY_MONITOR"/>
+			<xs:enumeration value="AVAILABLE_PAGING_MEMORY_MONITOR"/>
+			<xs:enumeration value="LOGICAL_DRIVE_MONITOR"/>
+			<xs:enumeration value="SERVER_TEMPERATURE_MONITOR"/>	
+			<!-- EnvironMonitor -->
+			<xs:enumeration value="ACU_TEMPERATURE"/>	
+			<xs:enumeration value="RADOME_TEMPERATURE"/>
+			<xs:enumeration value="OUTSIDE_TEMPERATURE"/>
+			<xs:enumeration value="LNC_TEMPERATURE"/>
+			<xs:enumeration value="MOTOR_TEMPERATURE"/>
+			<xs:enumeration value="ACU_HUMIDITY"/>
+			<xs:enumeration value="WINDSPEED"/>	
+			<xs:enumeration value="OUTDOOR_TEMPERATURE"/>
+			<xs:enumeration value="OUTDOOR_HUMIDITY"/>
+			<xs:enumeration value="INDOOR_TEMPERATURE"/>
+			<xs:enumeration value="INDOOR_HUMIDITY"/>		
+			<xs:enumeration value="TOA_ACCURACY"/>
+			<xs:enumeration value="FOA_ACCURACY"/>	
+			<xs:enumeration value="LOCALISATION_ACCURACY"/>	
+			<xs:enumeration value="ORBIT_UPDATE_TIME"/>	
+			<xs:enumeration value="TRACKING_PLAN_CORRELATION"/>			
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:complexType name="status_parameter_config">
+		<xs:annotation>
+			<xs:documentation>A parameter associated with a monitored item, specified as
+			a name/value pair.  For	example, a threshold value to apply.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="name" type="xs:string" use="required" />
+		<xs:attribute name="value" type="xs:string" use="required" />
+	</xs:complexType>
+	
+	<xs:simpleType name="system_type">
+		<xs:annotation>
+			<xs:documentation>Type of system being monitored.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MEO"/>
+			<xs:enumeration value="MCCFTPServers"/>
+			<xs:enumeration value="MCPFTPServers"/>
+			<xs:enumeration value="TOAFOAServers"/>
+		</xs:restriction>
+	</xs:simpleType>
+    
+    <!--  Status Monitor Configuration End -->
+    
+    <!-- Performance Monitor Configuration Start -->
+    
+	<xs:element name="performance_monitor_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for the MEOLUT's Performance Monitoring
+			subsystem.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="system" type="meoconfig:system_perfstatus_config" minOccurs="1" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="version" use="required" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:complexType name="system_perfstatus_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for system level performance monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+				<xs:sequence>
+					<xs:element name="subsystem" type="meoconfig:subsystem_perfstatus_config" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="group" type="meoconfig:group_perfstatus_config" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				
+				<xs:attribute name="type" type="meoconfig:perf_system_type" use="required" />
+				<xs:attribute name="one_raises_alarm" type="xs:boolean" use="required" >
+					<xs:annotation>
+						<xs:documentation>Flag to determine whether one component in 
+						alarm/critical state leads to alarm/critical state for the subsystem.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="name" type="xs:string" use="required" />
+				
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:complexType name="group_perfstatus_config">
+		<xs:annotation>
+			<xs:documentation>Specifies a group of performance subsystems that combined to provide a summary value.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+				<xs:sequence>
+					<xs:element name="subsystem" type="meoconfig:subsystem_perfstatus_config" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="min_critical" type="xs:int">
+					<xs:annotation>
+						<xs:documentation>Minimum subsystems in critical status to trigger group into critical status.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="description" type="xs:string" use="optional" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:complexType name="subsystem_perfstatus_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for subsystem level performance monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+    			<xs:sequence>
+					<xs:element name="component" type="meoconfig:component_perfstatus_config" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				
+				<xs:attribute name="description" type="xs:string" use="optional" />
+				<xs:attribute name="one_raises_alarm" type="xs:boolean" use="required" >
+					<xs:annotation>
+						<xs:documentation>A single component alarm results in a subsystem alarm.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="type" type="meoconfig:subsystem_perfstatus_type" use="required" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:simpleType name="subsystem_perfstatus_type">
+		<xs:annotation>
+			<xs:documentation>Type of performance subsystem being monitored.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MeasurementAccuracy"/>
+			<xs:enumeration value="Tracking"/>
+			<xs:enumeration value="LocalisationAccuracy"/>
+			<xs:enumeration value="Orbit"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+  <xs:complexType name="component_perfstatus_config">
+		<xs:annotation>
+			<xs:documentation>Specifies the configuration for component level  performance monitoring.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+    		<xs:extension base="meoconfig:monitored_item">
+    			<xs:sequence>
+    				<xs:element name="parameter" type="meoconfig:status_parameter_config" minOccurs="0" maxOccurs="unbounded"/>
+    			</xs:sequence>
+				<xs:attribute name="description" type="xs:string" use="required" />
+				<xs:attribute name="update_rate" type="xs:int" use="optional" >
+					<xs:annotation>
+						<xs:documentation>Expected period between reception of component status updates in seconds.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="component_type" type="meoconfig:monitor_perfcomponent_type" use="required" >
+					<xs:annotation>
+						<xs:documentation>The type of component.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="source_id" type="xs:int" use="optional" >
+					<xs:annotation>
+						<xs:documentation>For use when analyzing input data to generate a component status.  The source id can be used to
+						filter data to that coming from a single source where multiple sources of the data are possible.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+	<xs:simpleType name="monitor_perfcomponent_type">
+		<xs:annotation>
+			<xs:documentation>Type of performance parameter/component being monitored.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="TOA_ACCURACY"/>
+			<xs:enumeration value="FOA_ACCURACY"/>
+			<xs:enumeration value="LOCALISATION_ACCURACY"/>
+			<xs:enumeration value="ORBIT_UPDATE_TIME"/>
+			<xs:enumeration value="TRACKING_PLAN_CORRELATION"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="perf_system_type">
+		<xs:annotation>
+			<xs:documentation>Type of system being monitored for performance.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MEO"/>
+		</xs:restriction>
+	</xs:simpleType>
+    
+<!--  Performance Monitor Configuration End -->   
+
+ <!-- Subsystem Configuration Start -->
+    
+	<xs:element name="subsystems">
+		<xs:annotation>
+			<xs:documentation>Specifies the base configuration for the subsystems.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="subsystem" type="meoconfig:subsystem_config" minOccurs="1" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="version" use="required" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="subsystem_config">
+	<xs:annotation>
+			<xs:documentation>Specifies the base configuration for each subsystem.
+			</xs:documentation>
+		</xs:annotation>
+        <xs:sequence>
+           
+            <xs:element name="snmp"   type="meoconfig:snmp_config" form="unqualified"/>
+        </xs:sequence>
+        <xs:attribute name="id" use="required" type="xs:string"/>
+        <xs:attribute name="name" use="required" type="xs:string"/>
+        <xs:attribute name="type" use="required" type="meoconfig:subsystem_status_type"/>
+        <xs:attribute name="ip" use="required" type="xs:string"/>
+    </xs:complexType>
+    
+    <xs:complexType name="snmp_config">
+    <xs:annotation>
+			<xs:documentation>Specifies the snmp configuration for the subsystem.
+			</xs:documentation>
+		</xs:annotation>
+        <xs:sequence>
+            <xs:element name="server_name" type="xs:string" form="unqualified"/>
+           
+            <xs:element name="port"   type="xs:string" form="unqualified"/>
+            <xs:element name="community"   type="xs:string" form="unqualified"/>
+            <xs:element name="version"   type="meoconfig:snmp_version" form="unqualified"/>
+            <xs:element name="retry"   type="xs:int" form="unqualified"/>
+            <xs:element name="timeout"   type="xs:int" form="unqualified"/>            
+            <xs:element name="security"  type="meoconfig:snmp_security" form="unqualified" minOccurs="0" maxOccurs="1"/>            
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="snmp_security">
+    <xs:annotation>
+			<xs:documentation>Specifies the snmp v3 secuity configuration for the subsystem.
+			</xs:documentation>
+		</xs:annotation>
+        <xs:sequence>
+            <xs:element name="user" type="xs:string" form="unqualified"/>
+            <xs:element name="level"   type="meoconfig:snmp_security_level" form="unqualified"/>
+            <xs:element name="protocol"   type="meoconfig:snmp_authentication_protocol" form="unqualified"/>
+            <xs:element name="password"   type="xs:string" form="unqualified"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="snmp_version">
+		<xs:annotation>
+			<xs:documentation>supported version on snmp on subsystem</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="version1"/>
+			<xs:enumeration value="version2"/>
+			<xs:enumeration value="version3"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <xs:simpleType name="snmp_security_level">
+		<xs:annotation>
+			<xs:documentation>supported security level on  snmp version 3 </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NOAUTH_NOPRIV"/>
+			<xs:enumeration value="AUTH_NOPRIV"/>
+			<xs:enumeration value="AUTH_PRIV"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="snmp_authentication_protocol">
+		<xs:annotation>
+			<xs:documentation>supported Authentication Protocol on  snmp version 3 </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MD"/>
+			<xs:enumeration value="SHA"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <!-- Subsystem Configuration end -->
+   
+
+
+</xs:schema>

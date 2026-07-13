@@ -1,0 +1,30 @@
+# Visual Studio / IDE
+.vs/
+.claude/
+*.suo
+*.user
+*.sdf
+*.opensdf
+*.sln.docstates
+ipch/
+
+# Build outputs
+Build/
+Debug/
+Release/
+x64/
+x86/
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.tlog
+*.idb
+*.ncb
+
+# SVN metadata (repo migrated from SVN)
+.svn/
